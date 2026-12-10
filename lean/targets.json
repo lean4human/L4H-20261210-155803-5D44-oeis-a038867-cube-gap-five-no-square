@@ -24,6 +24,30 @@
           "value": "这个猜想考察底数相差五的两个立方之差中是否会出现完全平方数。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n = 0, where the first source term is 125, and m = 0, where the square is zero. The larger cube is at least the smaller cube on the full natural-number domain.",
+        "correspondence": {
+          "conclusion": "For each index n and each candidate square base m, the square m^2 differs from the cube difference that defines the term at n.",
+          "correspondence": "The explicit natural-number binders fix the source index range and the full set of square values, and the target uses the cube difference with its operands in the order specified by the heading.",
+          "definitions": "The sequence term is (n + 5) cubed minus n cubed. An integer square is the square of a nonnegative integer because an integer and its absolute value have equal squares.",
+          "hypotheses": "Both n and m are nonnegative integers. Their natural-number types include zero and the statement imposes no further hypotheses or finite upper bound.",
+          "reviewer": "site-review-FuvuqzVD9zhqM6QmtQtfRDnWisfuFd62GWCFcrzvOZM",
+          "scope": "The statement addresses the indexed A038867 terms with gap five. The finite check through index 100000 is historical evidence. The preceding characterization with two additional values and the cross-references are separate source remarks.",
+          "source_statement": "The OEIS heading defines the cube difference, Offset starts at zero, and Purath's May 15, 2026 conjecture in Comments excludes squares from the entire sequence."
+        },
+        "dependencies": "The frozen target imports Mathlib for standard natural-number arithmetic. The listed A038867 values and the formula establish the source correspondence. The fixed Trureturing theorem provides the proof separately.",
+        "domains": "The first number of Offset 0,1 gives the initial index zero. Lean uses ℕ independently for n and for the canonical nonnegative representatives m of integer square bases.",
+        "evidence": {
+          "audit_sha256": "6037bb07849374ac92cfd6fbb9b2f0f808b3ab3dbe3aeff6583263802f04c172",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc8569e63d154431beadaf71b120157956eae048569a59097d1e9623d1fb6308"
+        },
+        "nonvacuity": "The two domains are inhabited, for example by n = 0 and m = 0. At that pair the inequality compares zero with the first listed sequence value, 125.",
+        "preparer": "site-publication-7ac00c36b93e2de999f7360cde429a601cc1d208",
+        "reviewer": "site-review-FuvuqzVD9zhqM6QmtQtfRDnWisfuFd62GWCFcrzvOZM",
+        "source_sha256": "4315690110179e5f8f6b9f2b9b89dc8ce08d06a3adecc6fd284fec25ec21a3be",
+        "target_digest": "946984132575e0344e4ee2f90717b04f33aedf950694f81b8f4da73a69944736"
+      },
       "source": {
         "authors": [
           "Klaus Purath"
@@ -34,7 +58,7 @@
         "revision": "7ac00c36b93e2de999f7360cde429a601cc1d208",
         "sha256": "4315690110179e5f8f6b9f2b9b89dc8ce08d06a3adecc6fd284fec25ec21a3be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "946984132575e0344e4ee2f90717b04f33aedf950694f81b8f4da73a69944736"
     }
   }
