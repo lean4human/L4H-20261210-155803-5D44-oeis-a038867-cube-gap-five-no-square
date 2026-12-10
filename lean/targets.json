@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155803-5D44-oeis-a038867-cube-gap-five-no-square",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)=(n+5)^3-n^3$ for $n=0,1,2,\\ldots$. Prove that no term of this sequence is a perfect square.",
+          "title": "Purath’s conjecture on the absence of squares in OEIS A038867",
+          "value": "The conjecture asks whether a difference of two cubes whose bases differ by five can be a perfect square."
+        },
+        "zh": {
+          "statement": "令 $a(n)=(n+5)^3-n^3$，其中 $n=0,1,2,\\ldots$。证明该数列的每一项都不是完全平方数。",
+          "title": "Purath 关于 OEIS A038867 中没有完全平方数的猜想",
+          "value": "这个猜想考察底数相差五的两个立方之差中是否会出现完全平方数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Klaus Purath"
+        ],
+        "locator": "Comments, the conjecture sentence in Klaus Purath’s May 15, 2026 comment. The entry’s offset is zero.",
+        "path": "README.md",
+        "prior_credit": "Klaus Purath posed the conjecture in OEIS A038867. Trureturing proves the full conjecture in the subtraction form of CubeGapFiveNoSquare.",
+        "revision": "7ac00c36b93e2de999f7360cde429a601cc1d208",
+        "sha256": "4315690110179e5f8f6b9f2b9b89dc8ce08d06a3adecc6fd284fec25ec21a3be"
+      },
+      "state": "preparing",
+      "target_digest": "946984132575e0344e4ee2f90717b04f33aedf950694f81b8f4da73a69944736"
+    }
+  }
 }
