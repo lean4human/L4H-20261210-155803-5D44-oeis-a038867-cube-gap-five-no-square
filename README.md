@@ -1,3 +1,19 @@
+# Purath’s conjecture on the absence of squares in OEIS A038867
+
+## Original statement
+
+Let $a(n)=(n+5)^3-n^3$ for $n=0,1,2,\ldots$. Prove that no term of this sequence is a perfect square.
+
+## Source or original work
+
+The On-Line Encyclopedia of Integer Sequences, A038867, Comments, Klaus Purath’s contribution of May 15, 2026.
+
+## Definitions and assumptions
+
+The index $n$ and the base $m$ of a candidate square $m^2$ are nonnegative integers.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
