@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)=(n+5)^3-n^3$",
+      "id": "sequence-definition",
+      "lean_fragment": "(n + 5) ^ 3 - n ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for $n=0,1,2,\\ldots$.",
+      "id": "index-domain",
+      "lean_fragment": "∀ n m : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ and the base $m$ of a candidate square $m^2$ are nonnegative integers.",
+      "id": "square-base",
+      "lean_fragment": "∀ n m : ℕ, m ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that no term of this sequence is a perfect square.",
+      "id": "square-exclusion",
+      "lean_fragment": "∀ n m : ℕ, m ^ 2 ≠ (n + 5) ^ 3 - n ^ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7ac00c36b93e2de999f7360cde429a601cc1d208",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes the zero-based index and square base explicit and states the exclusion over both natural-number variables. The fixed Trureturing theorem proves the same universal inequality in the subtraction form.",
+      "credit": "Klaus Purath stated the conjecture in the OEIS A038867 Comments on May 15, 2026. Jeff Burch is credited for the sequence entry. Trureturing supplies the complete formal proof through cube_gap_five_ne_sq_sub at revision 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+      "motivation": "Purath asks whether any term of the OEIS A038867 sequence can be a square. The sequence links a fixed difference of cubes to an elementary exclusion question over the natural numbers.",
+      "statement": "Let $a(n)=(n+5)^3-n^3$ for $n=0,1,2,\\ldots$. Prove that no term of this sequence is a perfect square.",
+      "title": "Purath’s conjecture on the absence of squares in OEIS A038867"
+    },
+    "zh": {
+      "contribution": "Lean 明确量化从零开始的下标和所有非负平方底数，并以自然数上的立方差写出不等式。Trureturing 的固定上游定理证明了同一个全称命题。",
+      "credit": "Klaus Purath 于 2026 年 5 月 15 日在 OEIS A038867 的评论栏提出该猜想，数列条目的作者为 Jeff Burch。完整形式化证明来自 Trureturing 固定提交 5c944556f920f3b2806b458e82866ad0544e7b5b 中的 cube_gap_five_ne_sq_sub。",
+      "motivation": "Klaus Purath 在 OEIS A038867 中提出猜想，询问这个由底数相差五的两个立方之差组成的数列是否含有完全平方数。",
+      "statement": "令 $a(n)=(n+5)^3-n^3$，其中 $n=0,1,2,\\ldots$。证明该数列的每一项都不是完全平方数。",
+      "title": "Purath 关于 OEIS A038867 中没有完全平方数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155803-5D44-oeis-a038867-cube-gap-five-no-square",
+  "review_scope": {
+    "boundary_cases": "The target includes n = 0, where the first source term is 125, and m = 0, where the square is zero. The larger cube is at least the smaller cube on the full natural-number domain.",
+    "correspondence": {
+      "conclusion": "For each index n and each candidate square base m, the square m^2 differs from the cube difference that defines the term at n.",
+      "correspondence": "The explicit natural-number binders fix the source index range and the full set of square values, and the target uses the cube difference with its operands in the order specified by the heading.",
+      "definitions": "The sequence term is (n + 5) cubed minus n cubed. An integer square is the square of a nonnegative integer because an integer and its absolute value have equal squares.",
+      "hypotheses": "Both n and m are nonnegative integers. Their natural-number types include zero and the statement imposes no further hypotheses or finite upper bound.",
+      "reviewer": "site-review-FuvuqzVD9zhqM6QmtQtfRDnWisfuFd62GWCFcrzvOZM",
+      "scope": "The statement addresses the indexed A038867 terms with gap five. The finite check through index 100000 is historical evidence. The preceding characterization with two additional values and the cross-references are separate source remarks.",
+      "source_statement": "The OEIS heading defines the cube difference, Offset starts at zero, and Purath's May 15, 2026 conjecture in Comments excludes squares from the entire sequence."
+    },
+    "dependencies": "The frozen target imports Mathlib for standard natural-number arithmetic. The listed A038867 values and the formula establish the source correspondence. The fixed Trureturing theorem provides the proof separately.",
+    "domains": "The first number of Offset 0,1 gives the initial index zero. Lean uses ℕ independently for n and for the canonical nonnegative representatives m of integer square bases.",
+    "nonvacuity": "The two domains are inhabited, for example by n = 0 and m = 0. At that pair the inequality compares zero with the first listed sequence value, 125.",
+    "preparer": "site-publication-7ac00c36b93e2de999f7360cde429a601cc1d208",
+    "reviewer": "site-review-FuvuqzVD9zhqM6QmtQtfRDnWisfuFd62GWCFcrzvOZM",
+    "source_sha256": "4315690110179e5f8f6b9f2b9b89dc8ce08d06a3adecc6fd284fec25ec21a3be",
+    "target_digest": "946984132575e0344e4ee2f90717b04f33aedf950694f81b8f4da73a69944736"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Klaus Purath"
+    ],
+    "locator": "Comments, the conjecture sentence in Klaus Purath’s May 15, 2026 comment. The entry’s offset is zero.",
+    "path": "README.md",
+    "prior_credit": "Klaus Purath posed the conjecture in OEIS A038867. Trureturing proves the full conjecture in the subtraction form of CubeGapFiveNoSquare.",
+    "revision": "7ac00c36b93e2de999f7360cde429a601cc1d208",
+    "sha256": "4315690110179e5f8f6b9f2b9b89dc8ce08d06a3adecc6fd284fec25ec21a3be"
+  },
+  "source_digest": "4315690110179e5f8f6b9f2b9b89dc8ce08d06a3adecc6fd284fec25ec21a3be",
+  "sources": {
+    "README.md": {
+      "sha256": "4315690110179e5f8f6b9f2b9b89dc8ce08d06a3adecc6fd284fec25ec21a3be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n m : ℕ, m ^ 2 ≠ (n + 5) ^ 3 - n ^ 3\n",
+    "state": "preparing",
+    "target_digest": "946984132575e0344e4ee2f90717b04f33aedf950694f81b8f4da73a69944736"
+  },
+  "target_id": "proposition"
+}
