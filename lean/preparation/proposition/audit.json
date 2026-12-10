@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first index zero the expression gives 125. Since n + 5 is larger than n, natural subtraction here agrees with ordinary nonnegative difference.",
+      "clause": "sequence-definition",
+      "conclusion": "The expression on the right of the inequality is exactly the term the source designates as a(n), with the cube difference in the same order.",
+      "definitions": "The frozen formula and Lean expression both cube the two bases n plus five and n and subtract the smaller cube from the larger cube.",
+      "dependencies": "The source heading supplies the subtraction form and the Formula section records its expansion. Standard natural-number arithmetic suffices to express the target.",
+      "hypotheses": "The source index is nonnegative by the Offset. The same condition holds for the natural-number n in the Lean expression.",
+      "nonvacuity": "The formula defines an actual value at every allowed index. In particular, n = 0 produces 125 as the first listed term.",
+      "quantifiers": "The heading defines a term for each source index. The target computes that term for every n bound by the outer natural-number quantifier.",
+      "scope_and_credit": "The sequence entry credits Jeff Burch. The definition uses the fixed gap five, and Purath's later comment states the square exclusion for that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index n = 0 contributes the term 125. The preliminary comment explicitly introduces two extra values at negative indices outside the offset-defined sequence.",
+      "clause": "index-domain",
+      "conclusion": "The exclusion applies to the term at each allowed index, including indices beyond those covered by the source's finite computational check.",
+      "definitions": "The first component of Offset 0,1 specifies the first index. Lean ℕ represents precisely the indices in the displayed list.",
+      "dependencies": "The source Offset, heading, and initial terms establish the index domain. The archived direct theorem also uses the same Lean natural-number domain.",
+      "hypotheses": "The only index condition is that n be a nonnegative integer. The reported finite check supplies evidence for the question and introduces no index bound.",
+      "nonvacuity": "The sequence begins with actual terms at n = 0 and n = 1, and the natural-number binder admits both of these indices.",
+      "quantifiers": "The displayed list of indices beginning at zero describes the unbounded natural-number range used by the universal Lean binder for n.",
+      "scope_and_credit": "This is the index range of Jeff Burch's OEIS entry for which Klaus Purath's conjecture is recorded, with five fixed as the gap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square base m = 0 is included, so zero is tested among the candidate square values. Negative integer roots give the same values as their absolute values.",
+      "clause": "square-base",
+      "conclusion": "The left side of the Lean inequality ranges over all candidate perfect squares as m runs through the natural numbers.",
+      "definitions": "A candidate square is m^2. Passing from an integer square root to its absolute value gives a nonnegative root with the same square.",
+      "dependencies": "The equivalence between integer square values and squares of nonnegative integer bases follows by taking absolute values. The target just uses natural exponentiation.",
+      "hypotheses": "The frozen assumptions specify nonnegative integers for both the term index and the square base. The Lean binders use ℕ for each variable.",
+      "nonvacuity": "The candidate-square domain includes zero and one. At n = 0, for example, the target compares their squares with 125.",
+      "quantifiers": "For each n the Lean target quantifies independently over every m in the natural numbers, covering every possible square value.",
+      "scope_and_credit": "The natural-number representation formalizes what Purath's dated source sentence calls squares in the sequence and supplies the base domain explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement covers the initial index zero and the square with base zero. The ordered cube bases make the natural-number subtraction represent the source difference.",
+      "clause": "square-exclusion",
+      "conclusion": "The source asks for absence of perfect squares. Lean's inequality has precisely that exclusion direction for every candidate pair.",
+      "definitions": "The right side is the zero-based A038867 term and the left side is the square of a natural-number representative of an integer square root.",
+      "dependencies": "Only Mathlib natural-number notation and operations occur in the target. Trureturing's cube_gap_five_ne_sq_sub has exactly the target type and proves it directly.",
+      "hypotheses": "The direct statement has no premises apart from n and m being natural numbers. The finite verification mentioned by Purath adds no assumption.",
+      "nonvacuity": "Both variables range over inhabited domains and no implication is guarded by an impossible premise. For the pair with n = m = 0 the two values are zero and 125.",
+      "quantifiers": "No term is a square expresses universal exclusion over every allowable pair of an index n and a square base m.",
+      "scope_and_credit": "Klaus Purath's OEIS comment poses the complete conjecture at gap five. The saved prior-solution citation credits Trureturing for the full proof of the frozen proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc8569e63d154431beadaf71b120157956eae048569a59097d1e9623d1fb6308",
+  "repository": "lean4human/L4H-20261210-155803-5D44-oeis-a038867-cube-gap-five-no-square",
+  "reviewer_operation": "site-review-FuvuqzVD9zhqM6QmtQtfRDnWisfuFd62GWCFcrzvOZM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A038867 heading and Offset supply the defining cube difference and the zero-based index. The dated Comments sentence gives the universal square exclusion and reports a finite check as evidence. The frozen statement and assumptions capture every term and every square value. The characterization with a(-1) and a(-2), the formulas in the Formula section, and the Crossrefs are existing descriptions of sequences. Neither the source formula nor the conjecture requires additional hypotheses. The comparison records the prior formal proof in a separate Trureturing reference.",
+  "source_digest": "4315690110179e5f8f6b9f2b9b89dc8ce08d06a3adecc6fd284fec25ec21a3be",
+  "target_id": "proposition"
+}
